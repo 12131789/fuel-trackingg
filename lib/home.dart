@@ -4,11 +4,9 @@ import 'addfuel.dart';
 
 class Home extends StatefulWidget {
   const Home({super.key});
-
   @override
   State<Home> createState() => _HomeState();
 }
-
 class _HomeState extends State<Home> {
   Fuel fuel = Fuel();
   String totalPrice = '0.00';
@@ -19,21 +17,17 @@ class _HomeState extends State<Home> {
       totalPrice = fuel.getTotalPrice();
     });
   }
-
   void updateLiters(String value) {
     setState(() {
       fuel.liters = double.tryParse(value) ?? 0;
       totalPrice = fuel.getTotalPrice();
     });
   }
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-
       // Background Color
       backgroundColor: Colors.grey[100],
-
       // AppBar Design
       appBar: AppBar(
         title: const Text('Add Fuel'),
@@ -41,14 +35,12 @@ class _HomeState extends State<Home> {
         backgroundColor: Colors.blue[900],
         foregroundColor: Colors.white,
       ),
-
       body: SingleChildScrollView(
         child: Padding(
           padding: const EdgeInsets.all(20),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-
               // Fuel Type and Quantity Design
               Container(
                 width: double.infinity,
@@ -72,11 +64,7 @@ class _HomeState extends State<Home> {
                           style: TextStyle(
                             fontSize: 20,
                             fontWeight: FontWeight.bold,
-                          ),
-                        ),
-                      ],
-                    ),
-
+                          ),),],),
                     const SizedBox(height: 10),
 
                     FuelTypeWidget(
@@ -85,7 +73,6 @@ class _HomeState extends State<Home> {
                     ),
 
                     const SizedBox(height: 20),
-
                     const Row(
                       children: [
                         Icon(
